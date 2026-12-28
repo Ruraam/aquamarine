@@ -41,6 +41,6 @@ in
         ctest --test-dir build --output-on-failure -R shmHeadless
         runHook postCheck
       '';
-    });;
+    });
   };
 }
