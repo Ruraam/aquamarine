@@ -38,12 +38,9 @@ in
       doCheck = true;
       checkPhase = ''
         runHook preCheck
-        ctest --test-dir build --output-on-failure -R '^shmHeadless
-  };
-}
-
+        ctest --test-dir build --output-on-failure -R shmHeadless
         runHook postCheck
       '';
-    });
+    });;
   };
 }
