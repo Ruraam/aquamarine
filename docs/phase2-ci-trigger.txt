@@ -1,0 +1,3 @@
+CI trigger commit for the isolated Phase 2 SHM prototype branch.
+
+This file records that the repository's existing push-triggered GitHub Actions workflow is being used as the compile proof environment. It does not alter runtime behavior.
