@@ -5,6 +5,8 @@
 #include <unistd.h>
 #include <cerrno>
 #include <cstring>
+#include <cstdlib>
+#include <cstdint>
 #include <format>
 
 using namespace Aquamarine;
