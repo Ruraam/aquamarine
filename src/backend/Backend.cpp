@@ -6,6 +6,7 @@
 #include <aquamarine/allocator/GBM.hpp>
 #include <aquamarine/allocator/SHM.hpp>
 #include <hyprutils/os/FileDescriptor.hpp>
+#include <algorithm>
 #include <ranges>
 #include <sys/timerfd.h>
 #include <ctime>
