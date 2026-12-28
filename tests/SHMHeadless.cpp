@@ -2,6 +2,8 @@
 #include <aquamarine/backend/Backend.hpp>
 #include <aquamarine/output/Output.hpp>
 #include <dirent.h>
+#include <fcntl.h>
+#include <unistd.h>
 #include <cstring>
 #include "shared.hpp"
 
