@@ -83,8 +83,14 @@ SP<CSHMAllocator> Aquamarine::CSHMAllocator::create(CWeakPointer<CBackend> backe
 }
 SP<IBuffer> Aquamarine::CSHMAllocator::acquire(const SAllocatorBufferParams& params, SP<CSwapchain> swapchain) {
     auto buffer = SP<CSHMBuffer>(new CSHMBuffer(params, self));
-    return buffer->good() ? SP<IBuffer>(buffer) : nullptr;
+    if (!buffer->good())
+        return nullptr;
+
+    if (auto backend = getBackend())
+        backend->log(AQ_LOG_DEBUG, "Acquired SHM buffer");
+
+    return SP<IBuffer>(buffer);
 }
 SP<CBackend> Aquamarine::CSHMAllocator::getBackend() { return backend.lock(); }
 int Aquamarine::CSHMAllocator::drmFD() { return -1; }
-eAllocatorType Aquamarine::CSHMAllocator::type() { return AQ_ALLOCATOR_TYPE_GBM; }
+eAllocatorType Aquamarine::CSHMAllocator::type() { return AQ_ALLOCATOR_TYPE_SHM; }

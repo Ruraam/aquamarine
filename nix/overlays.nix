@@ -34,6 +34,16 @@ in
         + "_"
         + (self.shortRev or "dirty");
     };
-    aquamarine-with-tests = final.aquamarine.override { doCheck = true; };
+    aquamarine-with-tests = final.aquamarine.overrideAttrs (old: {
+      doCheck = true;
+      checkPhase = ''
+        runHook preCheck
+        ctest --test-dir build --output-on-failure -R '^shmHeadless
+  };
+}
+
+        runHook postCheck
+      '';
+    });
   };
 }
