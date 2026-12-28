@@ -45,7 +45,7 @@ int main() {
         EXPECT(!!backend->primaryAllocator, true);
         EXPECT(backend->primaryAllocator->type(), AQ_ALLOCATOR_TYPE_SHM);
 
-        SP<IOutput> output;
+        CSharedPointer<IOutput> output;
         auto outputListener = backend->events.newOutput.listen([&](SP<IOutput> created) { output = std::move(created); });
         EXPECT(backend->getImplementations().at(0)->createOutput("SHM-PROOF"), true);
         EXPECT(!!output, true);
